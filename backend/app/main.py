@@ -11,12 +11,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from backend.app.routes.ai import router as ai_router
-from backend.app.routes.categories import router as categories_router
-from backend.app.routes.dashboard import router as dashboard_router
-from backend.app.routes.groups import router as groups_router
-from backend.app.routes.reports import router as reports_router
-from backend.app.portal_automator import (
+from app.routes.ai import router as ai_router
+from app.routes.categories import router as categories_router
+from app.routes.dashboard import router as dashboard_router
+from app.routes.groups import router as groups_router
+from app.routes.reports import router as reports_router
+from app.portal_automator import (
     cancel_gov_portal_session,
     close_pending_portal_sessions,
     confirm_and_submit_gov_portal,
