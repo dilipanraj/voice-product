@@ -458,7 +458,7 @@
       const query = address.value.trim();
       if (!query || !map) return;
       try {
-        const response = await fetch(API_BASE_URL + "/api/ai/resolve-area", {
+        const response = await fetch(`${window.API_BASE}/api/ai/resolve-area`, {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ spoken_area: query })
         });

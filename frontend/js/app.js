@@ -305,8 +305,6 @@
   });
 })();
 
-const API_BASE_URL = window.OORUVOICE_API_BASE_URL
-  || (window.location.hostname ? window.location.protocol + "//" + window.location.hostname + ":8000" : "http://127.0.0.1:8000");
 const OFFICIAL_PORTAL_URL = "https://erp.chennaicorporation.gov.in/pgr/";
 
 /* Shared browser storage helpers for OoruVoice pages. */
@@ -322,7 +320,7 @@ const OFFICIAL_PORTAL_URL = "https://erp.chennaicorporation.gov.in/pgr/";
 
     // This creates a clearly marked local simulation reference. It does not contact a government portal.
     // Once an authorized backend endpoint is connected, replace the simulation below with:
-    // return fetch(`${API_BASE_URL}/api/reports/${encodeURIComponent(report.id)}/escalate`, {
+    // return fetch(`${window.API_BASE}/api/reports/${encodeURIComponent(report.id)}/escalate`, {
     //   method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(report)
     // });
     return {

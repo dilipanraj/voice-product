@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import re
 from typing import Any
 
 from dotenv import load_dotenv
@@ -52,10 +54,24 @@ class GovPortalResponse(BaseModel):
 
 app = FastAPI(title="OoruVoice Backend API", version="0.2.0")
 
+# DATABASE_URL is consumed by backend.app.db.get_database_url(); read it here too
+# so deployment configuration is validated as part of application startup.
+DATABASE_URL = os.getenv("DATABASE_URL")
+_default_origins = "http://localhost:3000,http://127.0.0.1:5500,https://*.vercel.app"
+_cors_origins = [origin.strip() for origin in os.getenv("CORS_ORIGINS", _default_origins).split(",") if origin.strip()]
+_allow_all_origins = "*" in _cors_origins
+_exact_origins = [origin for origin in _cors_origins if "*" not in origin]
+_origin_patterns = [
+    re.escape(origin).replace(r"\*", ".*")
+    for origin in _cors_origins
+    if "*" in origin
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=".*",
-    allow_credentials=True,
+    allow_origins=["*"] if _allow_all_origins else _exact_origins,
+    allow_origin_regex="^(?:" + "|".join(_origin_patterns) + ")$" if _origin_patterns and not _allow_all_origins else None,
+    allow_credentials=not _allow_all_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )

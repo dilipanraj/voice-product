@@ -201,7 +201,7 @@
       }
       let parsed;
       try {
-        const response = await fetch(API_BASE_URL + "/api/ai/parse-voice", {
+        const response = await fetch(`${window.API_BASE}/api/ai/parse-voice`, {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ transcript: transcript, language: language.code,
             latitude: deviceGPSPoint && deviceGPSPoint.lat, longitude: deviceGPSPoint && deviceGPSPoint.lng })
@@ -211,7 +211,7 @@
       } catch (error) { parsed = localVoiceParse(transcript); }
       if (!parsed.spoken_area && parsed.landmark) {
         try {
-          const resolved = await fetch(API_BASE_URL + "/api/ai/resolve-area", {
+          const resolved = await fetch(`${window.API_BASE}/api/ai/resolve-area`, {
             method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ spoken_area: parsed.landmark, transcript: transcript,
               latitude: deviceGPSPoint && deviceGPSPoint.lat, longitude: deviceGPSPoint && deviceGPSPoint.lng })
@@ -411,7 +411,7 @@
         if (locationChange) {
           address.value = locationChange[1].trim().replace(/[.!?]+$/, "");
           try {
-            const response = await fetch(API_BASE_URL + "/api/ai/resolve-area", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ spoken_area: address.value }) });
+            const response = await fetch(`${window.API_BASE}/api/ai/resolve-area`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ spoken_area: address.value }) });
             if (response.ok) {
               const resolved = await response.json();
               areaMetadata = { spoken_area: resolved.spoken_area || address.value, ward_or_zone: resolved.ward_or_zone || null, city: resolved.city || null, location_source: "Spoken Area Lock", municipal_portal_name: resolved.municipal_portal_name || null, municipal_portal_url: resolved.municipal_portal_url || null };
@@ -704,7 +704,7 @@
         const params = new URLSearchParams({ category: categorySlug(category.value), radius_m: "500" });
         if (lockedLocation.point) { params.set("latitude", lockedLocation.point.lat); params.set("longitude", lockedLocation.point.lng); }
         if (areaMetadata.spoken_area || lockedLocation.address) params.set("spoken_area", areaMetadata.spoken_area || lockedLocation.address);
-        const response = await fetch(API_BASE_URL + "/api/reports/nearby?" + params.toString());
+        const response = await fetch(`${window.API_BASE}/api/reports/nearby?${params.toString()}`);
         if (response.ok) {
           const backendReports = await response.json();
           backendReports.forEach(function (item) {
@@ -807,7 +807,7 @@
             let result = /^RPT-/i.test(String(target.id)) ? null : (window.OoruVoiceReports && window.OoruVoiceReports.upvoteReport(target.id));
             if (!result || !result.ok) {
               try {
-                const response = await fetch(API_BASE_URL + "/api/reports/" + encodeURIComponent(target.id) + "/upvote", { method: "POST" });
+                const response = await fetch(`${window.API_BASE}/api/reports/${encodeURIComponent(target.id)}/upvote`, { method: "POST" });
                 if (!response.ok) throw new Error("upvote unavailable");
                 const data = await response.json(); target.upvotes = data.upvotes;
                 result = { ok: true, upvotes: data.upvotes };
@@ -1105,7 +1105,7 @@
     }
 
     async function postToGovernmentBackend(path, payload, timeoutMs) {
-      const endpoint = (typeof API_BASE_URL === "string" ? API_BASE_URL : "http://127.0.0.1:8000") + path;
+      const endpoint = `${window.API_BASE}${path}`;
       const controller = typeof AbortController === "function" ? new AbortController() : null;
       const timeoutId = controller ? window.setTimeout(function () { controller.abort(); }, timeoutMs || 90000) : null;
 
@@ -1428,7 +1428,7 @@
       if (!query || lockedLocation || !map) return;
       const version = ++addressResolveVersion;
       try {
-        const response = await fetch(API_BASE_URL + "/api/ai/resolve-area", {
+        const response = await fetch(`${window.API_BASE}/api/ai/resolve-area`, {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ spoken_area: query })
         });
