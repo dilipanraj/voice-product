@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
-from backend.app.db import get_connection
-from backend.app.schemas import CategoryResponse
+from app.db import get_connection
+from app.schemas import CategoryResponse
 
 router = APIRouter(prefix="/api/categories", tags=["categories"])
 

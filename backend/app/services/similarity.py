@@ -1,5 +1,5 @@
 import re
-from backend.app.schemas import ReportResponse
+from app.schemas import ReportResponse
 
 STOPWORDS = {
     "the", "and", "for", "with", "from", "that", "this", "near", "main",

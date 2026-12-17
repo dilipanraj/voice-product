@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
-from backend.app.db import get_connection
-from backend.app.schemas import (
+from app.db import get_connection
+from app.schemas import (
     GroupReviewRequest,
     GroupReviewResponse,
     ReviewedGroup,
@@ -8,7 +8,7 @@ from backend.app.schemas import (
     ReportResponse,
     SuggestedGroup,
 )
-from backend.app.services.similarity import build_group_suggestions
+from app.services.similarity import build_group_suggestions
 
 router = APIRouter(prefix="/api/groups", tags=["groups"])
 

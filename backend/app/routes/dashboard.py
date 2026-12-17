@@ -1,6 +1,6 @@
 from fastapi import APIRouter
-from backend.app.db import get_connection
-from backend.app.schemas import CategoryCount, DashboardSummaryResponse, ReportResponse
+from app.db import get_connection
+from app.schemas import CategoryCount, DashboardSummaryResponse, ReportResponse
 
 router = APIRouter(prefix="/api/dashboard", tags=["dashboard"])
 

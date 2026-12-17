@@ -1,7 +1,7 @@
 from uuid import uuid4
 from fastapi import APIRouter, HTTPException, Query
-from backend.app.db import get_connection
-from backend.app.schemas import (
+from app.db import get_connection
+from app.schemas import (
     ReportCreate,
     ReportResponse,
     StatusUpdateCreate,

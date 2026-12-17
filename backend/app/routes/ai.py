@@ -7,8 +7,8 @@ from urllib.error import URLError, HTTPError
 
 from fastapi import APIRouter, File, HTTPException, UploadFile, Form
 from pydantic import BaseModel, Field
-from backend.app.schemas import ClassifyRequest, ClassifyResponse
-from backend.app.services.classifier import classify_complaint
+from app.schemas import ClassifyRequest, ClassifyResponse
+from app.services.classifier import classify_complaint
 
 router = APIRouter(prefix="/api/ai", tags=["ai"])
 
